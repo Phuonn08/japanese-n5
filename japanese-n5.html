@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiếng Nhật N5</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f8;color:#212529;min-height:100vh}
+:root{--red:#e63946;--dred:#c1121f;--blue:#0077b6;--green:#2dc653;--yellow:#ffd166;--gray:#6c757d;--border:#dee2e6}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#e63946,#c1121f);color:#fff;padding:18px 0 0;text-align:center;box-shadow:0 4px 15px rgba(198,18,31,.4)}
+header h1{font-size:2rem;font-weight:800;letter-spacing:2px;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+header h1 span{color:#ffd166}
+header p{font-size:.9rem;opacity:.85;margin:5px 0 14px}
+nav{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;padding:0 12px}
+nav button{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.35);color:#fff;padding:9px 16px;border-radius:10px 10px 0 0;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;border-bottom:none}
+nav button:hover{background:rgba(255,255,255,.28)}
+nav button.active{background:#f0f4f8;color:#c1121f;border-color:#f0f4f8}
+
+/* LAYOUT */
+main{max-width:1100px;margin:0 auto;padding:24px 16px}
+.page{display:none}.page.active{display:block}
+
+/* CARDS */
+.card{background:#fff;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 3px 14px rgba(0,0,0,.09);border-left:5px solid var(--red)}
+.card.blue{border-left-color:var(--blue)}
+.card.green{border-left-color:var(--green)}
+.card h2{color:#c1121f;font-size:1.2rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* LESSON TABS */
+.lesson-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.ltab{padding:7px 16px;border-radius:20px;border:2px solid var(--border);background:#fff;font-size:.85rem;font-weight:600;cursor:pointer;color:var(--gray);transition:.2s}
+.ltab.active{background:var(--red);color:#fff;border-color:var(--red)}
+.ltab:hover:not(.active){border-color:var(--red);color:var(--red)}
+.lesson-body{display:none}.lesson-body.active{display:block}
+
+/* VOCAB GRID */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.vcard{background:linear-gradient(135deg,#fff5f5,#fff);border:2px solid #ffd6d6;border-radius:14px;padding:14px;position:relative;transition:.22s;cursor:default}
+.vcard:hover{transform:translateY(-3px);box-shadow:0 7px 18px rgba(230,57,70,.18);border-color:var(--red)}
+.vcard .jtop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.vcard .kanji{font-size:1.7rem;font-weight:700;color:#c1121f}
+.vcard .audio-btn{background:var(--red);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.18s}
+.vcard .audio-btn:hover{background:#c1121f;transform:scale(1.1)}
+.vcard .kana{font-size:.9rem;color:var(--gray);margin-bottom:4px}
+.vcard .pitch{font-size:.78rem;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.pitch-box{display:inline-flex;gap:2px;align-items:flex-end}
+.pitch-box span{display:inline-block;padding:2px 5px;font-size:.75rem;font-weight:700;border-radius:3px;color:#fff}
+.ph{background:#c1121f}.pl{background:#adb5bd}
+.pitch-label{font-size:.72rem;color:var(--gray)}
+.vcard .meaning{font-size:.88rem;font-weight:600;background:#ffd166;border-radius:16px;padding:3px 10px;display:inline-block}
+.vcard .cat-tag{position:absolute;top:8px;right:44px;font-size:.68rem;background:var(--blue);color:#fff;padding:2px 7px;border-radius:10px}
+
+/* SEARCH/FILTER */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters select,.filters input{padding:9px 13px;border:2px solid var(--border);border-radius:10px;font-size:.9rem;outline:none;transition:.18s}
+.filters select:focus,.filters input:focus{border-color:var(--red)}
+.filters input{flex:1;min-width:180px}
+
+/* STATS */
+.stats-row{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.stat{background:#fff;border-radius:12px;padding:12px 18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.07);flex:1;min-width:90px}
+.stat .n{font-size:1.7rem;font-weight:800;color:var(--red)}
+.stat .l{font-size:.75rem;color:var(--gray);margin-top:2px}
+
+/* FLASHCARD */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;margin:16px 0}
+.flashcard{width:320px;height:210px;perspective:1000px;cursor:pointer}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-shadow:0 8px 25px rgba(0,0,0,.13)}
+.fc-front{background:linear-gradient(135deg,var(--red),var(--dred));color:#fff}
+.fc-front .bk{font-size:3.2rem;font-weight:700}
+.fc-front .fk{font-size:1rem;opacity:.8;margin-top:6px}
+.fc-back{background:#fff;transform:rotateY(180deg);border:3px solid var(--red)}
+.fc-back .bm{font-size:1.4rem;font-weight:700;color:#c1121f}
+.fc-back .be{font-size:.88rem;color:var(--gray);margin-top:8px;text-align:center;line-height:1.5}
+.fc-btns{display:flex;gap:10px}
+.fc-prog{color:var(--gray);font-size:.88rem}
+
+/* BUTTONS */
+.btn{padding:9px 22px;border:none;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;transition:.18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-gray{background:#e9ecef;color:#212529}
+
+/* GRAMMAR */
+.gitem{border-radius:13px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);border:1px solid var(--border)}
+.ghead{background:linear-gradient(135deg,#fff5f5,#ffe8e8);padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.ghead:hover{background:linear-gradient(135deg,#ffe8e8,#ffd6d6)}
+.gtitle{font-size:1rem;font-weight:700;color:#c1121f}
+.gpat{background:var(--red);color:#fff;padding:3px 11px;border-radius:7px;margin-right:8px;font-size:.95rem;display:inline-block}
+.gtoggle{font-size:1.2rem;transition:transform .3s}
+.gtoggle.open{transform:rotate(180deg)}
+.gbody{display:none;padding:18px;border-top:2px dashed #ffd6d6}
+.gbody.open{display:block}
+.gmean{font-size:.95rem;padding:9px 13px;background:#f8f9fa;border-radius:9px;border-left:4px solid var(--blue);margin-bottom:12px}
+.gex{list-style:none}
+.gex li{padding:8px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.93rem}
+.gex li:last-child{border-bottom:none}
+.gjp{color:#c1121f;font-weight:600}.gvn{color:var(--blue)}
+
+/* QUIZ */
+.qwrap{max-width:650px;margin:0 auto}
+.qprog{display:flex;align-items:center;margin-bottom:14px;font-size:.87rem;color:var(--gray);gap:10px}
+.pbar{flex:1;height:7px;background:var(--border);border-radius:10px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--red),#ff6b6b);border-radius:10px;transition:width .4s}
+.qbox{background:linear-gradient(135deg,var(--red),#c1121f);color:#fff;border-radius:16px;padding:26px;text-align:center;margin-bottom:18px;box-shadow:0 7px 22px rgba(198,18,31,.28)}
+.qbox .qw{font-size:2.8rem;font-weight:700;margin-bottom:6px}
+.qbox .qh{font-size:.95rem;opacity:.8}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.qopt{padding:14px;border:3px solid var(--border);border-radius:13px;background:#fff;font-size:.95rem;font-weight:600;cursor:pointer;transition:.18s;text-align:center}
+.qopt:hover{border-color:var(--red);background:#fff5f5;transform:translateY(-2px)}
+.qopt.correct{border-color:var(--green);background:#e8f8ee;color:#1a7a3f}
+.qopt.wrong{border-color:var(--red);background:#fff0f0;color:#c1121f}
+.qopt:disabled{cursor:default;transform:none}
+.qfb{padding:12px 18px;border-radius:11px;font-size:.93rem;font-weight:600;text-align:center;display:none;margin-bottom:14px}
+.qfb.show{display:block}
+.qfb.ok{background:#e8f8ee;color:#1a7a3f;border:2px solid var(--green)}
+.qfb.no{background:#fff0f0;color:#c1121f;border:2px solid var(--red)}
+.qscore{text-align:center;padding:28px;display:none}
+.qscore.show{display:block}
+.sring{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--red),#c1121f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.9rem;font-weight:800;box-shadow:0 7px 22px rgba(198,18,31,.35)}
+.sring small{font-size:.85rem;font-weight:400}
+
+/* READING */
+.passage{background:#fffef5;border:2px solid var(--yellow);border-radius:13px;padding:22px;margin-bottom:18px;line-height:1.9}
+.pjp{font-size:1.1rem;font-weight:500;color:#212529;margin-bottom:4px}
+.pvn{font-size:.87rem;color:var(--gray);border-left:3px solid var(--yellow);padding-left:10px;margin-bottom:12px;font-style:italic}
+.rq{background:#fff;border:2px solid var(--border);border-radius:12px;padding:16px;margin-bottom:13px;transition:.18s}
+.rq:hover{border-color:var(--red)}
+.rqt{font-weight:700;margin-bottom:10px;font-size:.95rem}
+.ropts{display:flex;flex-direction:column;gap:7px}
+.ropt{padding:9px 13px;border:2px solid var(--border);border-radius:9px;cursor:pointer;transition:.18s;font-size:.93rem}
+.ropt:hover{border-color:var(--red);background:#fff5f5}
+.ropt.ok{border-color:var(--green);background:#e8f8ee;color:#1a7a3f;font-weight:700}
+.ropt.no{border-color:var(--red);background:#fff0f0;color:#c1121f;font-weight:700}
+
+/* KAIWA */
+.kcard{background:#fff;border-radius:14px;padding:22px;box-shadow:0 3px 14px rgba(0,0,0,.09);margin-bottom:18px;border-top:5px solid var(--blue)}
+.ktitle{font-size:1rem;font-weight:700;color:var(--blue);margin-bottom:14px}
+.dialogue{list-style:none}
+.dialogue li{display:flex;gap:12px;margin-bottom:14px}
+.dialogue li.right{flex-direction:row-reverse}
+.ava{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.ava.a{background:#ffe8e8}.ava.b{background:#e8f0ff}
+.bubble{max-width:68%;padding:11px 15px;border-radius:15px;font-size:.92rem;line-height:1.55}
+.dialogue li:not(.right) .bubble{background:#f5f5f5;border-top-left-radius:3px}
+.dialogue li.right .bubble{background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-top-right-radius:3px}
+.bjp{font-weight:600;color:#212529}
+.bkana{font-size:.8rem;color:var(--gray);margin:2px 0}
+.bvn{font-size:.83rem;color:var(--blue);font-style:italic}
+.bspk{font-size:.75rem;color:var(--gray);font-weight:700}
+.kvocab{background:#f8f9fa;border-radius:11px;padding:12px;margin-top:14px}
+.kvocab h4{font-size:.85rem;color:var(--gray);margin-bottom:7px}
+.kvlist{display:flex;flex-wrap:wrap;gap:6px}
+.kvchip{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:4px 11px;font-size:.82rem}
+.kvchip strong{color:#c1121f}
+.kaudio-btn{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;padding:3px 10px;border-radius:14px;cursor:pointer;font-size:.8rem;margin-top:5px}
+.kaudio-btn:hover{background:rgba(255,255,255,.2)}
+
+/* KANA TABLE */
+.kana-tbl{width:100%;border-collapse:collapse;text-align:center}
+.kana-tbl th{background:var(--red);color:#fff;padding:9px;font-size:.82rem}
+.kana-tbl td{padding:11px 7px;border:1px solid var(--border);cursor:pointer;transition:.18s}
+.kana-tbl td:hover{background:#fff5f5}
+.kana-tbl td .k{font-size:1.35rem;font-weight:700;color:#c1121f;display:block}
+.kana-tbl td .r{font-size:.77rem;color:var(--gray)}
+
+/* LISTEN */
+.lpass{background:linear-gradient(135deg,#0077b6,#023e8a);color:#fff;border-radius:14px;padding:22px;margin-bottom:18px}
+.lscript{background:rgba(255,255,255,.1);border-radius:11px;padding:14px;display:none;line-height:1.85;margin-top:12px}
+.lscript.show{display:block}
+.lsjp{color:#fff;font-weight:500}
+.lsvn{color:rgba(255,255,255,.65);font-size:.86rem;display:block;margin-bottom:9px}
+.show-btn{padding:7px 16px;border-radius:18px;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-size:.87rem;margin-top:10px;transition:.18s}
+.show-btn:hover{background:rgba(255,255,255,.28)}
+
+/* FILL BLANK */
+.fill-q{background:#fff;border:2px solid var(--border);border-radius:13px;padding:18px;margin-bottom:13px}
+.fill-q .sent{font-size:1.1rem;color:#212529;margin-bottom:10px;line-height:1.8}
+.fill-q input{border:2px solid var(--border);border-radius:8px;padding:7px 12px;font-size:1rem;width:120px;outline:none;text-align:center;margin:0 4px;transition:.18s}
+.fill-q input:focus{border-color:var(--red)}
+.fill-q input.ok{border-color:var(--green);background:#e8f8ee}
+.fill-q input.no{border-color:var(--red);background:#fff0f0}
+.fill-q .hint{font-size:.82rem;color:var(--gray);margin-top:6px}
+.fill-result{font-size:.88rem;font-weight:600;margin-top:7px;display:none}
+
+/* PROGRESS BAR */
+.prog-wrap{background:var(--border);border-radius:10px;height:8px;margin-bottom:4px;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--green),#1a7a3f);border-radius:10px;transition:width .4s}
+
+@media(max-width:600px){
+  header h1{font-size:1.4rem}
+  nav button{padding:7px 12px;font-size:.8rem}
+  .vocab-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+  .qopts{grid-template-columns:1fr}
+  .gex li{grid-template-columns:1fr}
+  .flashcard{width:280px;height:190px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇯🇵 Tiếng Nhật <span>N5</span></h1>
+  <p>Học theo bài · Từ vựng có trọng âm · Âm thanh · Luyện tập tương tác</p>
+  <nav id="main-nav">
+    <button class="active" onclick="goPage('lessons')">📚 Bài học</button>
+    <button onclick="goPage('vocab-all')">🔤 Từ vựng</button>
+    <button onclick="goPage('grammar')">📝 Ngữ pháp</button>
+    <button onclick="goPage('reading')">📖 Đọc hiểu</button>
+    <button onclick="goPage('listening')">🎧 Nghe hiểu</button>
+    <button onclick="goPage('kaiwa')">💬 Hội thoại</button>
+    <button onclick="goPage('kana')">あ Kana</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== LESSONS PAGE ===== -->
+<div id="page-lessons" class="page active">
+  <div class="stats-row">
+    <div class="stat"><div class="n" id="st-learned">0</div><div class="l">Từ đã học</div></div>
+    <div class="stat"><div class="n" id="st-score">0</div><div class="l">Điểm cao nhất</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">Bài học</div></div>
+    <div class="stat"><div class="n">84</div><div class="l">Từ vựng N5</div></div>
+  </div>
+
+  <div class="lesson-tabs" id="lesson-tabs"></div>
+  <div id="lesson-bodies"></div>
+</div>
+
+<!-- ===== ALL VOCAB PAGE ===== -->
+<div id="page-vocab-all" class="page">
+  <div class="card">
+    <h2>🔤 Toàn bộ từ vựng N5</h2>
+    <div class="filters">
+      <select id="vf-cat" onchange="filterAllVocab()">
+        <option value="">Tất cả chủ đề</option>
+      </select>
+      <select id="vf-lesson" onchange="filterAllVocab()">
+        <option value="">Tất cả bài</option>
+      </select>
+      <input id="vf-q" type="text" placeholder="🔍 Tìm từ..." oninput="filterAllVocab()">
+    </div>
+    <div class="vocab-grid" id="all-vocab-grid"></div>
+  </div>
+</div>
+
+<!-- ===== GRAMMAR PAGE ===== -->
+<div id="page-grammar" class="page">
+  <div class="card">
+    <h2>📝 Ngữ pháp N5</h2>
+    <div class="lesson-tabs" id="grammar-lesson-tabs"></div>
+    <div id="grammar-content"></div>
+  </div>
+  <div class="card">
+    <h2>✏️ Luyện tập ngữ pháp</h2>
+    <div class="qwrap" id="grammar-quiz"></div>
+  </div>
+</div>
+
+<!-- ===== READING PAGE ===== -->
+<div id="page-reading" class="page">
+  <div class="card">
+    <h2>📖 Đọc hiểu N5</h2>
+    <div class="lesson-tabs" id="reading-tabs"></div>
+    <div id="reading-content"></div>
+  </div>
+</div>
+
+<!-- ===== LISTENING PAGE ===== -->
+<div id="page-listening" class="page">
+  <div class="card">
+    <h2>🎧 Nghe hiểu N5</h2>
+    <p style="color:var(--gray);font-size:.87rem;margin-bottom:14px">Đọc hội thoại → Ẩn script → Trả lời câu hỏi</p>
+    <div id="listening-content"></div>
+  </div>
+</div>
+
+<!-- ===== KAIWA PAGE ===== -->
+<div id="page-kaiwa" class="page">
+  <div class="lesson-tabs" id="kaiwa-tabs"></div>
+  <div id="kaiwa-content"></div>
+</div>
+
+<!-- ===== KANA PAGE ===== -->
+<div id="page-kana" class="page">
+  <div class="card">
+    <h2>あ Hiragana <span style="font-size:.85rem;color:var(--gray);font-weight:400">— Bấm ô để nghe</span></h2>
+    <div id="hira-tbl"></div>
+  </div>
+  <div class="card blue">
+    <h2>ア Katakana <span style="font-size:.85rem;color:var(--gray);font-weight:400">— Bấm ô để nghe</span></h2>
+    <div id="kata-tbl"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+// Pitch accent: 0=heiban(flat), 1=ichidan, 2=nidan, 3=sandan, 4=yodan
+// Display: array of H/L for each mora
+const LESSONS = [
+  {
+    id:1, title:"Bài 1", subtitle:"挨拶・自己紹介", sub2:"Chào hỏi & Giới thiệu",
+    vocab:[
+      {k:"私",f:"わたし",m:"Tôi",p:[0,1,1,1],cat:"人"},
+      {k:"あなた",f:"あなた",m:"Bạn/Anh/Chị",p:[0,1,1,1],cat:"人"},
+      {k:"名前",f:"なまえ",m:"Tên",p:[1,0,0],cat:"人"},
+      {k:"先生",f:"せんせい",m:"Giáo viên",p:[1,0,0,0],cat:"人"},
+      {k:"学生",f:"がくせい",m:"Học sinh/sinh viên",p:[0,1,1,0],cat:"人"},
+      {k:"会社員",f:"かいしゃいん",m:"Nhân viên công ty",p:[0,1,1,1,0,0],cat:"人"},
+      {k:"日本語",f:"にほんご",m:"Tiếng Nhật",p:[0,1,1,0,0],cat:"語"},
+      {k:"はい",f:"はい",m:"Vâng/Có",p:[1,0],cat:"表現"},
+      {k:"いいえ",f:"いいえ",m:"Không",p:[0,1,1,0],cat:"表現"},
+      {k:"すみません",f:"すみません",m:"Xin lỗi",p:[0,1,1,1,1,0],cat:"表現"},
+    ],
+    grammar:[
+      {pat:"〜は〜です",title:"Câu khẳng định cơ bản",mean:"A は B です = A là B. は là trợ từ chủ đề, です là 'là'.",
+        ex:[{jp:"私は学生です。",vn:"Tôi là học sinh."},{jp:"これは本です。",vn:"Đây là quyển sách."},{jp:"田中さんは先生です。",vn:"Anh Tanaka là giáo viên."}]},
+      {pat:"〜は〜ですか",title:"Câu hỏi Yes/No",mean:"Thêm か vào cuối câu để tạo câu hỏi. Trả lời: はい/いいえ。",
+        ex:[{jp:"あなたは学生ですか。",vn:"Bạn có phải học sinh không?"},{jp:"田中さんは先生ですか。",vn:"Anh Tanaka có phải giáo viên không?"}]},
+    ],
+    reading:{title:"自己紹介 (Tự giới thiệu)",
+      lines:[
+        {jp:"はじめまして。わたしはグエン・バン・アンです。",vn:"Xin chào. Tôi là Nguyễn Văn An."},
+        {jp:"ベトナムから来ました。",vn:"Tôi đến từ Việt Nam."},
+        {jp:"今、大学で日本語を勉強しています。",vn:"Hiện tại tôi đang học tiếng Nhật ở đại học."},
+        {jp:"日本語はむずかしいですが、おもしろいです。",vn:"Tiếng Nhật khó nhưng thú vị."},
+        {jp:"よろしくおねがいします。",vn:"Rất mong được làm quen."},
+      ],
+      qs:[
+        {q:"アンさんはどこから来ましたか。",qvn:"Anh An đến từ đâu?",opts:["日本","ベトナム","中国","韓国"],ans:1},
+        {q:"アンさんは今、何をしていますか。",qvn:"Anh An đang làm gì?",opts:["会社で働いています","旅行しています","日本語を勉強しています","料理しています"],ans:2},
+      ]
+    }
+  },
+  {
+    id:2, title:"Bài 2", subtitle:"数字・時間", sub2:"Số đếm & Thời gian",
+    vocab:[
+      {k:"一",f:"いち",m:"Một (1)",p:[1,0],cat:"数"},
+      {k:"二",f:"に",m:"Hai (2)",p:[1],cat:"数"},
+      {k:"三",f:"さん",m:"Ba (3)",p:[1],cat:"数"},
+      {k:"四",f:"し/よん",m:"Bốn (4)",p:[1],cat:"数"},
+      {k:"五",f:"ご",m:"Năm (5)",p:[1],cat:"数"},
+      {k:"百",f:"ひゃく",m:"Một trăm",p:[1,0,0],cat:"数"},
+      {k:"千",f:"せん",m:"Một nghìn",p:[1,0],cat:"数"},
+      {k:"今日",f:"きょう",m:"Hôm nay",p:[1,0,0],cat:"時間"},
+      {k:"明日",f:"あした",m:"Ngày mai",p:[0,1,1,0],cat:"時間"},
+      {k:"昨日",f:"きのう",m:"Hôm qua",p:[0,1,0,0],cat:"時間"},
+      {k:"今",f:"いま",m:"Bây giờ",p:[1,0],cat:"時間"},
+      {k:"毎日",f:"まいにち",m:"Mỗi ngày",p:[0,1,1,0],cat:"時間"},
+    ],
+    grammar:[
+      {pat:"〜時〜分",title:"Nói giờ phút",mean:"〜時(じ) = giờ, 〜分(ふん/ぷん) = phút. Dùng に để chỉ thời điểm.",
+        ex:[{jp:"今、三時です。",vn:"Bây giờ là 3 giờ."},{jp:"七時に起きます。",vn:"Tôi thức dậy lúc 7 giờ."},{jp:"授業は九時から十時までです。",vn:"Buổi học từ 9h đến 10h."}]},
+      {pat:"〜から〜まで",title:"Từ... đến...",mean:"から = từ (điểm bắt đầu), まで = đến (điểm kết thúc).",
+        ex:[{jp:"九時から五時まで働きます。",vn:"Làm việc từ 9h đến 5h."},{jp:"月曜日から金曜日まで学校があります。",vn:"Trường học từ thứ 2 đến thứ 6."}]},
+    ],
+    reading:{title:"田中さんの一日 (Một ngày của anh Tanaka)",
+      lines:[
+        {jp:"田中さんは毎朝六時に起きます。",vn:"Mỗi sáng anh Tanaka thức dậy lúc 6 giờ."},
+        {jp:"シャワーを浴びて、朝ごはんを食べます。",vn:"Tắm xong rồi ăn sáng."},
+        {jp:"七時半に家を出て、電車で会社へ行きます。",vn:"Lúc 7h30 ra khỏi nhà, đi tàu điện đến công ty."},
+        {jp:"会社は九時から五時までです。",vn:"Công ty từ 9h đến 5h."},
+        {jp:"夜は家族と夕ごはんを食べます。",vn:"Tối ăn cơm cùng gia đình."},
+      ],
+      qs:[
+        {q:"田中さんは何時に起きますか。",qvn:"Anh Tanaka thức dậy lúc mấy giờ?",opts:["五時","六時","七時","八時"],ans:1},
+        {q:"田中さんはどうやって会社へ行きますか。",qvn:"Đi làm bằng gì?",opts:["バスで","車で","電車で","自転車で"],ans:2},
+      ]
+    }
+  },
+  {
+    id:3, title:"Bài 3", subtitle:"人・家族", sub2:"Con người & Gia đình",
+    vocab:[
+      {k:"家族",f:"かぞく",m:"Gia đình",p:[1,0,0],cat:"人"},
+      {k:"お父さん",f:"おとうさん",m:"Bố",p:[0,1,1,1,0,0],cat:"人"},
+      {k:"お母さん",f:"おかあさん",m:"Mẹ",p:[0,1,1,1,0,0],cat:"人"},
+      {k:"兄",f:"あに",m:"Anh trai (mình)",p:[1,0],cat:"人"},
+      {k:"姉",f:"あね",m:"Chị gái (mình)",p:[1,0],cat:"人"},
+      {k:"友達",f:"ともだち",m:"Bạn bè",p:[0,1,1,0,0],cat:"人"},
+      {k:"彼",f:"かれ",m:"Anh ấy / Bạn trai",p:[1,0],cat:"人"},
+      {k:"彼女",f:"かのじょ",m:"Cô ấy / Bạn gái",p:[0,1,1,0,0],cat:"人"},
+      {k:"人",f:"ひと",m:"Người",p:[2,0],cat:"人"},
+      {k:"子供",f:"こども",m:"Trẻ con",p:[0,1,1,0],cat:"人"},
+    ],
+    grammar:[
+      {pat:"〜の〜",title:"Trợ từ の (sở hữu/thuộc tính)",mean:"の nối hai danh từ: A の B = B của A.",
+        ex:[{jp:"私の本です。",vn:"Đây là sách của tôi."},{jp:"田中さんの車です。",vn:"Đây là xe của anh Tanaka."},{jp:"日本語の先生です。",vn:"Đây là giáo viên tiếng Nhật."}]},
+      {pat:"〜も",title:"Trợ từ も (cũng)",mean:"も thay thế は/が để diễn đạt 'cũng'.",
+        ex:[{jp:"私も学生です。",vn:"Tôi cũng là học sinh."},{jp:"田中さんも日本人ですか。",vn:"Anh Tanaka cũng là người Nhật sao?"}]},
+    ],
+    reading:{title:"私の家族 (Gia đình tôi)",
+      lines:[
+        {jp:"私の家族は四人です。父と母と妹と私です。",vn:"Gia đình tôi có 4 người. Bố, mẹ, em gái và tôi."},
+        {jp:"父は会社員で、毎日仕事が忙しいです。",vn:"Bố là nhân viên công ty, mỗi ngày công việc bận rộn."},
+        {jp:"母は料理が上手です。",vn:"Mẹ nấu ăn rất giỏi."},
+        {jp:"妹は高校生です。勉強が好きです。",vn:"Em gái là học sinh cấp 3. Em thích học."},
+      ],
+      qs:[
+        {q:"家族は何人ですか。",qvn:"Gia đình có bao nhiêu người?",opts:["三人","四人","五人","六人"],ans:1},
+        {q:"お母さんは何が上手ですか。",qvn:"Mẹ giỏi điều gì?",opts:["勉強","料理","スポーツ","音楽"],ans:1},
+      ]
+    }
+  },
+  {
+    id:4, title:"Bài 4", subtitle:"場所・位置", sub2:"Địa điểm & Vị trí",
+    vocab:[
+      {k:"学校",f:"がっこう",m:"Trường học",p:[0,1,1,0,0],cat:"場所"},
+      {k:"家",f:"いえ",m:"Nhà",p:[2,0],cat:"場所"},
+      {k:"駅",f:"えき",m:"Nhà ga",p:[1,0],cat:"場所"},
+      {k:"銀行",f:"ぎんこう",m:"Ngân hàng",p:[0,1,1,0,0],cat:"場所"},
+      {k:"病院",f:"びょういん",m:"Bệnh viện",p:[0,1,0,0,0],cat:"場所"},
+      {k:"図書館",f:"としょかん",m:"Thư viện",p:[2,0,0,0,0],cat:"場所"},
+      {k:"公園",f:"こうえん",m:"Công viên",p:[0,1,0,0],cat:"場所"},
+      {k:"会社",f:"かいしゃ",m:"Công ty",p:[0,1,0,0],cat:"場所"},
+      {k:"右",f:"みぎ",m:"Phải",p:[1,0],cat:"位置"},
+      {k:"左",f:"ひだり",m:"Trái",p:[0,1,1,0],cat:"位置"},
+      {k:"前",f:"まえ",m:"Trước",p:[1,0],cat:"位置"},
+      {k:"後ろ",f:"うしろ",m:"Sau",p:[0,1,0,0],cat:"位置"},
+    ],
+    grammar:[
+      {pat:"〜に〜があります/います",title:"Biểu thị sự tồn tại",mean:"あります: vật không sống. います: người và động vật. Địa điểm + に + chủ thể + が + あります/います。",
+        ex:[{jp:"公園に木があります。",vn:"Ở công viên có cây."},{jp:"部屋に猫がいます。",vn:"Trong phòng có mèo."},{jp:"駅の前に銀行があります。",vn:"Trước nhà ga có ngân hàng."}]},
+      {pat:"〜はどこですか",title:"Hỏi địa điểm",mean:"どこ = ở đâu. Dùng で sau danh từ địa điểm khi trả lời về hành động.",
+        ex:[{jp:"駅はどこですか。",vn:"Nhà ga ở đâu?"},{jp:"トイレはあちらです。",vn:"Nhà vệ sinh ở phía đó."},{jp:"コンビニは角を曲がったところです。",vn:"Cửa hàng tiện lợi ở chỗ rẽ góc."}]},
+    ],
+    reading:{title:"道案内 (Chỉ đường)",
+      lines:[
+        {jp:"すみません、駅はどこですか。",vn:"Xin lỗi, nhà ga ở đâu ạ?"},
+        {jp:"まっすぐ行って、信号を左に曲がってください。",vn:"Đi thẳng, rồi rẽ trái ở đèn giao thông."},
+        {jp:"そして、右側に駅が見えます。",vn:"Rồi bạn sẽ thấy nhà ga ở bên phải."},
+        {jp:"歩いて十分くらいです。",vn:"Đi bộ khoảng 10 phút."},
+      ],
+      qs:[
+        {q:"駅はどこにありますか。",qvn:"Nhà ga ở đâu?",opts:["信号の右側","信号の左側","まっすぐ行った右側","まっすぐ行った左側"],ans:2},
+        {q:"歩いてどのくらいかかりますか。",qvn:"Đi bộ mất bao lâu?",opts:["五分","八分","十分","十五分"],ans:2},
+      ]
+    }
+  },
+  {
+    id:5, title:"Bài 5", subtitle:"食べ物・飲み物", sub2:"Thức ăn & Đồ uống",
+    vocab:[
+      {k:"ご飯",f:"ごはん",m:"Cơm",p:[1,0,0],cat:"食"},
+      {k:"パン",f:"パン",m:"Bánh mì",p:[1,0],cat:"食"},
+      {k:"肉",f:"にく",m:"Thịt",p:[2,0],cat:"食"},
+      {k:"魚",f:"さかな",m:"Cá",p:[0,1,0,0],cat:"食"},
+      {k:"野菜",f:"やさい",m:"Rau",p:[0,1,0,0],cat:"食"},
+      {k:"果物",f:"くだもの",m:"Trái cây",p:[2,0,0,0],cat:"食"},
+      {k:"卵",f:"たまご",m:"Trứng",p:[0,1,0,0],cat:"食"},
+      {k:"水",f:"みず",m:"Nước",p:[2,0],cat:"飲"},
+      {k:"お茶",f:"おちゃ",m:"Trà",p:[0,1,0],cat:"飲"},
+      {k:"牛乳",f:"ぎゅうにゅう",m:"Sữa bò",p:[0,1,1,1,0,0],cat:"飲"},
+      {k:"コーヒー",f:"コーヒー",m:"Cà phê",p:[0,1,1,0,0],cat:"飲"},
+      {k:"おいしい",f:"おいしい",m:"Ngon",p:[0,1,1,1,0],cat:"形"},
+    ],
+    grammar:[
+      {pat:"〜を食べます/飲みます",title:"Trợ từ を (tân ngữ)",mean:"を đánh dấu tân ngữ trực tiếp (đối tượng bị tác động của hành động).",
+        ex:[{jp:"ご飯を食べます。",vn:"Ăn cơm."},{jp:"お茶を飲みます。",vn:"Uống trà."},{jp:"本を読みます。",vn:"Đọc sách."}]},
+      {pat:"〜が好きです/嫌いです",title:"Diễn đạt sở thích",mean:"〜が好き(すき) = thích..., 〜が嫌い(きらい) = ghét...",
+        ex:[{jp:"肉が好きです。",vn:"Tôi thích thịt."},{jp:"辛い食べ物が嫌いです。",vn:"Tôi ghét đồ ăn cay."},{jp:"音楽が好きですか。",vn:"Bạn có thích âm nhạc không?"}]},
+    ],
+    reading:{title:"レストランで (Ở nhà hàng)",
+      lines:[
+        {jp:"いらっしゃいませ！何名様ですか。",vn:"Xin chào quý khách! Quý vị mấy người ạ?"},
+        {jp:"二人です。",vn:"Hai người."},
+        {jp:"ラーメンを一つと、餃子を一つください。",vn:"Cho một tô ramen và một phần gyoza."},
+        {jp:"お飲み物はいかがですか。お水をください。",vn:"Quý vị dùng gì uống? - Cho tôi nước lọc."},
+      ],
+      qs:[
+        {q:"何を注文しましたか。",qvn:"Gọi món gì?",opts:["ラーメンと寿司","ラーメンと餃子","うどんと餃子","ラーメンとサラダ"],ans:1},
+        {q:"飲み物は何を頼みましたか。",qvn:"Gọi đồ uống gì?",opts:["お茶","ジュース","お水","コーヒー"],ans:2},
+      ]
+    }
+  },
+  {
+    id:6, title:"Bài 6", subtitle:"動詞（基本）", sub2:"Động từ cơ bản",
+    vocab:[
+      {k:"食べる",f:"たべる",m:"Ăn",p:[0,1,1,0],cat:"動"},
+      {k:"飲む",f:"のむ",m:"Uống",p:[1,0,0],cat:"動"},
+      {k:"行く",f:"いく",m:"Đi",p:[0,1,0],cat:"動"},
+      {k:"来る",f:"くる",m:"Đến/Lại",p:[1,0],cat:"動"},
+      {k:"帰る",f:"かえる",m:"Về",p:[0,1,0,0],cat:"動"},
+      {k:"見る",f:"みる",m:"Nhìn/Xem",p:[1,0],cat:"動"},
+      {k:"聞く",f:"きく",m:"Nghe",p:[0,1,0],cat:"動"},
+      {k:"読む",f:"よむ",m:"Đọc",p:[1,0,0],cat:"動"},
+      {k:"書く",f:"かく",m:"Viết",p:[0,1,0],cat:"動"},
+      {k:"話す",f:"はなす",m:"Nói/Nói chuyện",p:[0,1,0,0],cat:"動"},
+      {k:"買う",f:"かう",m:"Mua",p:[0,1,0],cat:"動"},
+      {k:"する",f:"する",m:"Làm",p:[1,0],cat:"動"},
+    ],
+    grammar:[
+      {pat:"〜ます/〜ません",title:"Dạng lịch sự của động từ",mean:"ます: hiện tại/tương lai khẳng định. ません: hiện tại/tương lai phủ định.",
+        ex:[{jp:"ご飯を食べます。",vn:"Tôi ăn cơm."},{jp:"お酒を飲みません。",vn:"Tôi không uống rượu."},{jp:"毎日学校へ行きます。",vn:"Tôi đi học mỗi ngày."}]},
+      {pat:"〜ました/〜ませんでした",title:"Quá khứ lịch sự",mean:"ました: quá khứ khẳng định. ませんでした: quá khứ phủ định.",
+        ex:[{jp:"昨日映画を見ました。",vn:"Hôm qua tôi đã xem phim."},{jp:"朝ご飯を食べませんでした。",vn:"Tôi đã không ăn sáng."},{jp:"友達に会いました。",vn:"Tôi đã gặp bạn."}]},
+    ],
+    reading:{title:"週末の予定 (Kế hoạch cuối tuần)",
+      lines:[
+        {jp:"今週末、友達と映画を見に行きます。",vn:"Cuối tuần này tôi đi xem phim với bạn."},
+        {jp:"映画の前に、一緒に昼ご飯を食べます。",vn:"Trước khi xem phim, chúng tôi ăn trưa cùng nhau."},
+        {jp:"映画の後で、カフェでお茶を飲みます。",vn:"Sau phim, chúng tôi uống trà ở quán cà phê."},
+        {jp:"とても楽しい週末になりそうです。",vn:"Có vẻ sẽ là một cuối tuần rất vui."},
+      ],
+      qs:[
+        {q:"週末に誰と出かけますか。",qvn:"Cuối tuần đi với ai?",opts:["家族と","一人で","友達と","先生と"],ans:2},
+        {q:"映画の後で何をしますか。",qvn:"Sau phim làm gì?",opts:["買い物をします","カフェでお茶を飲みます","家に帰ります","本を読みます"],ans:1},
+      ]
+    }
+  },
+  {
+    id:7, title:"Bài 7", subtitle:"形容詞", sub2:"Tính từ",
+    vocab:[
+      {k:"大きい",f:"おおきい",m:"To, lớn",p:[0,1,1,1,0],cat:"い形"},
+      {k:"小さい",f:"ちいさい",m:"Nhỏ",p:[0,1,1,1,0],cat:"い形"},
+      {k:"高い",f:"たかい",m:"Cao/Đắt",p:[0,1,1,0],cat:"い形"},
+      {k:"安い",f:"やすい",m:"Thấp/Rẻ",p:[0,1,1,0],cat:"い形"},
+      {k:"新しい",f:"あたらしい",m:"Mới",p:[0,1,1,1,1,0],cat:"い形"},
+      {k:"古い",f:"ふるい",m:"Cũ",p:[0,1,1,0],cat:"い形"},
+      {k:"暑い",f:"あつい",m:"Nóng (thời tiết)",p:[0,1,1,0],cat:"い形"},
+      {k:"寒い",f:"さむい",m:"Lạnh (thời tiết)",p:[0,1,1,0],cat:"い形"},
+      {k:"上手",f:"じょうず",m:"Giỏi",p:[0,1,1,0],cat:"な形"},
+      {k:"下手",f:"へた",m:"Kém/Dở",p:[2,0],cat:"な形"},
+      {k:"きれい",f:"きれい",m:"Đẹp/Sạch",p:[1,0,0,0],cat:"な形"},
+      {k:"親切",f:"しんせつ",m:"Tốt bụng/Thân thiện",p:[1,0,0,0],cat:"な形"},
+    ],
+    grammar:[
+      {pat:"い形容詞 + です",title:"Tính từ đuôi い",mean:"い形容詞 dùng trực tiếp + です. Phủ định: くない. Quá khứ: かった/くなかった.",
+        ex:[{jp:"この本は面白いです。",vn:"Quyển sách này hay."},{jp:"天気が悪くないです。",vn:"Thời tiết không tệ."},{jp:"昨日は寒かったです。",vn:"Hôm qua trời lạnh."}]},
+      {pat:"な形容詞 + です",title:"Tính từ đuôi な",mean:"な形容詞: thêm な trước danh từ, thêm です khi làm vị ngữ. Phủ định: ではありません.",
+        ex:[{jp:"彼女は親切です。",vn:"Cô ấy tốt bụng."},{jp:"ここは静かではありません。",vn:"Đây không yên tĩnh."},{jp:"きれいな花ですね。",vn:"Hoa đẹp nhỉ."}]},
+    ],
+    reading:{title:"私の町 (Thị trấn của tôi)",
+      lines:[
+        {jp:"私の町は小さいですが、とてもきれいです。",vn:"Thị trấn tôi nhỏ nhưng rất đẹp."},
+        {jp:"公園には大きな木がたくさんあります。",vn:"Ở công viên có rất nhiều cây lớn."},
+        {jp:"駅の近くに新しいカフェがあります。",vn:"Gần nhà ga có một quán cà phê mới."},
+        {jp:"コーヒーがおいしくて、店員さんも親切です。",vn:"Cà phê ngon và nhân viên cũng tốt bụng."},
+      ],
+      qs:[
+        {q:"町はどんなですか。",qvn:"Thị trấn như thế nào?",opts:["大きくてにぎやか","小さくてきれい","古くて静か","新しくて便利"],ans:1},
+        {q:"カフェの店員さんはどんなですか。",qvn:"Nhân viên quán cà phê như thế nào?",opts:["上手","親切","きれい","忙しい"],ans:1},
+      ]
+    }
+  },
+  {
+    id:8, title:"Bài 8", subtitle:"交通・乗り物", sub2:"Giao thông & Phương tiện",
+    vocab:[
+      {k:"電車",f:"でんしゃ",m:"Tàu điện",p:[0,1,1,0],cat:"乗"},
+      {k:"バス",f:"バス",m:"Xe buýt",p:[1,0],cat:"乗"},
+      {k:"車",f:"くるま",m:"Ô tô",p:[0,1,0],cat:"乗"},
+      {k:"自転車",f:"じてんしゃ",m:"Xe đạp",p:[2,0,0,0,0],cat:"乗"},
+      {k:"飛行機",f:"ひこうき",m:"Máy bay",p:[0,1,1,0,0],cat:"乗"},
+      {k:"タクシー",f:"タクシー",m:"Taxi",p:[1,0,0,0],cat:"乗"},
+      {k:"駅",f:"えき",m:"Nhà ga",p:[1,0],cat:"場"},
+      {k:"乗る",f:"のる",m:"Lên/Đi (phương tiện)",p:[1,0],cat:"動"},
+      {k:"降りる",f:"おりる",m:"Xuống (phương tiện)",p:[0,1,0,0],cat:"動"},
+      {k:"乗り換える",f:"のりかえる",m:"Chuyển tàu/xe",p:[0,1,1,1,1,0],cat:"動"},
+    ],
+    grammar:[
+      {pat:"〜で行きます",title:"Trợ từ で (phương tiện)",mean:"で chỉ phương tiện dùng để thực hiện hành động.",
+        ex:[{jp:"電車で行きます。",vn:"Đi bằng tàu điện."},{jp:"バスで学校へ行きます。",vn:"Đi học bằng xe buýt."},{jp:"飛行機で日本へ来ました。",vn:"Tôi đến Nhật bằng máy bay."}]},
+      {pat:"〜へ行きます",title:"Trợ từ へ (hướng đi)",mean:"へ (đọc là え) chỉ hướng di chuyển. Dùng với 行く, 来る, 帰る.",
+        ex:[{jp:"学校へ行きます。",vn:"Đi đến trường."},{jp:"日本へ来ました。",vn:"Đã đến Nhật."},{jp:"家へ帰ります。",vn:"Về nhà."}]},
+    ],
+    reading:{title:"電車の乗り方 (Cách đi tàu điện)",
+      lines:[
+        {jp:"まず、駅で切符を買います。",vn:"Trước tiên, mua vé ở nhà ga."},
+        {jp:"ホームで電車を待ちます。",vn:"Đợi tàu ở sân ga."},
+        {jp:"電車が来たら、並んで乗ります。",vn:"Khi tàu đến, xếp hàng rồi lên."},
+        {jp:"目的地の駅で降ります。",vn:"Xuống ở ga đến đích."},
+      ],
+      qs:[
+        {q:"最初に何をしますか。",qvn:"Trước tiên làm gì?",opts:["ホームで待ちます","切符を買います","電車に乗ります","駅に行きます"],ans:1},
+        {q:"電車に乗る前に何をしますか。",qvn:"Trước khi lên tàu làm gì?",opts:["並びます","切符を買います","降ります","乗り換えます"],ans:0},
+      ]
+    }
+  },
+  {
+    id:9, title:"Bài 9", subtitle:"自然・天気", sub2:"Thiên nhiên & Thời tiết",
+    vocab:[
+      {k:"山",f:"やま",m:"Núi",p:[2,0],cat:"自然"},
+      {k:"川",f:"かわ",m:"Sông",p:[2,0],cat:"自然"},
+      {k:"海",f:"うみ",m:"Biển",p:[1,0],cat:"自然"},
+      {k:"空",f:"そら",m:"Bầu trời",p:[1,0],cat:"自然"},
+      {k:"花",f:"はな",m:"Hoa",p:[2,0],cat:"自然"},
+      {k:"木",f:"き",m:"Cây",p:[1],cat:"自然"},
+      {k:"犬",f:"いぬ",m:"Chó",p:[1,0],cat:"動物"},
+      {k:"猫",f:"ねこ",m:"Mèo",p:[1,0],cat:"動物"},
+      {k:"天気",f:"てんき",m:"Thời tiết",p:[1,0,0],cat:"天気"},
+      {k:"雨",f:"あめ",m:"Mưa",p:[1,0],cat:"天気"},
+      {k:"雪",f:"ゆき",m:"Tuyết",p:[2,0],cat:"天気"},
+      {k:"晴れ",f:"はれ",m:"Trời nắng",p:[0,1,0],cat:"天気"},
+    ],
+    grammar:[
+      {pat:"〜が〜です（描写）",title:"Diễn đạt đặc điểm",mean:"Chủ đề + は + đặc điểm + が + tính từ + です. が nhấn mạnh điều đang nói đến.",
+        ex:[{jp:"富士山は高いです。",vn:"Núi Fuji cao."},{jp:"この花はきれいです。",vn:"Hoa này đẹp."},{jp:"空が青いです。",vn:"Bầu trời xanh."}]},
+      {pat:"〜そうです（伝聞）",title:"Nghe nói / có vẻ như",mean:"〜そうです: truyền đạt thông tin nghe được từ người khác hoặc phán đoán từ dáng vẻ.",
+        ex:[{jp:"明日は雨が降るそうです。",vn:"Nghe nói ngày mai trời mưa."},{jp:"おいしそうですね。",vn:"Trông có vẻ ngon nhỉ."},{jp:"彼は元気そうです。",vn:"Anh ấy trông có vẻ khỏe."}]},
+    ],
+    reading:{title:"日本の四季 (Bốn mùa Nhật Bản)",
+      lines:[
+        {jp:"日本には春、夏、秋、冬の四季があります。",vn:"Nhật Bản có 4 mùa: xuân, hạ, thu, đông."},
+        {jp:"春は桜がきれいです。",vn:"Mùa xuân hoa anh đào rất đẹp."},
+        {jp:"夏はとても暑くて、海へ行く人が多いです。",vn:"Mùa hè rất nóng, nhiều người đi biển."},
+        {jp:"冬は雪が降る地方もあります。",vn:"Mùa đông có những vùng tuyết rơi."},
+      ],
+      qs:[
+        {q:"春はどんな季節ですか。",qvn:"Mùa xuân là mùa như thế nào?",opts:["雪が降る","桜がきれい","海へ行く","暑い"],ans:1},
+        {q:"夏に人々はどこへ行きますか。",qvn:"Mùa hè mọi người đi đâu?",opts:["山","公園","海","図書館"],ans:2},
+      ]
+    }
+  },
+  {
+    id:10, title:"Bài 10", subtitle:"買い物・お金", sub2:"Mua sắm & Tiền tệ",
+    vocab:[
+      {k:"お金",f:"おかね",m:"Tiền",p:[0,1,0,0],cat:"買"},
+      {k:"円",f:"えん",m:"Yên (tiền Nhật)",p:[1,0],cat:"買"},
+      {k:"いくら",f:"いくら",m:"Bao nhiêu tiền?",p:[1,0,0],cat:"買"},
+      {k:"高い",f:"たかい",m:"Đắt",p:[0,1,1,0],cat:"買"},
+      {k:"安い",f:"やすい",m:"Rẻ",p:[0,1,1,0],cat:"買"},
+      {k:"買う",f:"かう",m:"Mua",p:[0,1,0],cat:"動"},
+      {k:"売る",f:"うる",m:"Bán",p:[1,0,0],cat:"動"},
+      {k:"払う",f:"はらう",m:"Trả (tiền)",p:[0,1,0,0],cat:"動"},
+      {k:"レジ",f:"レジ",m:"Quầy thu ngân",p:[1,0],cat:"場"},
+      {k:"おつり",f:"おつり",m:"Tiền thối",p:[0,1,1,0],cat:"買"},
+      {k:"セール",f:"セール",m:"Giảm giá/Sale",p:[1,0,0],cat:"買"},
+      {k:"領収書",f:"りょうしゅうしょ",m:"Hóa đơn",p:[0,1,1,1,0,0],cat:"買"},
+    ],
+    grammar:[
+      {pat:"〜をください",title:"Mua/Yêu cầu lịch sự",mean:"〜をください: cho tôi... / tôi muốn mua... Rất phổ biến khi mua hàng.",
+        ex:[{jp:"これをください。",vn:"Cho tôi cái này."},{jp:"水を一本ください。",vn:"Cho tôi 1 chai nước."},{jp:"領収書をください。",vn:"Cho tôi hóa đơn."}]},
+      {pat:"〜はいくらですか",title:"Hỏi giá tiền",mean:"いくら = bao nhiêu tiền. Trả lời bằng số + 円(えん).",
+        ex:[{jp:"これはいくらですか。",vn:"Cái này bao nhiêu tiền?"},{jp:"千円です。",vn:"1000 yên."},{jp:"全部でいくらですか。",vn:"Tất cả là bao nhiêu?"}]},
+    ],
+    reading:{title:"お買い物 (Mua sắm)",
+      lines:[
+        {jp:"今日、山田さんはスーパーへ行きました。",vn:"Hôm nay bà Yamada đi siêu thị."},
+        {jp:"りんごを三つと牛乳を一本買いました。",vn:"Mua 3 quả táo và 1 hộp sữa."},
+        {jp:"りんごは一つ百円で、牛乳は二百円でした。",vn:"Mỗi quả táo 100 yên, sữa 200 yên."},
+        {jp:"全部で五百円でした。",vn:"Tổng cộng 500 yên."},
+        {jp:"山田さんは千円を払って、おつりは五百円でした。",vn:"Bà trả 1000 yên, tiền thối là 500 yên."},
+      ],
+      qs:[
+        {q:"りんごをいくつ買いましたか。",qvn:"Mua mấy quả táo?",opts:["一つ","二つ","三つ","四つ"],ans:2},
+        {q:"全部でいくらでしたか。",qvn:"Tổng cộng bao nhiêu?",opts:["三百円","四百円","五百円","六百円"],ans:2},
+        {q:"おつりはいくらでしたか。",qvn:"Tiền thối là bao nhiêu?",opts:["二百円","三百円","四百円","五百円"],ans:3},
+      ]
+    }
+  },
+];
+
+const KAIWA_LIST = [
+  {
+    title:"会話1: 初めて会う", sub:"Lần đầu gặp mặt",
+    dlg:[
+      {sp:"A",side:"left",jp:"はじめまして。わたしはリンです。",kana:"はじめまして。わたしはリンです。",vn:"Xin chào lần đầu gặp mặt. Tôi là Lin."},
+      {sp:"B",side:"right",jp:"はじめまして。田中です。よろしくおねがいします。",kana:"はじめまして。たなかです。よろしくおねがいします。",vn:"Xin chào. Tôi là Tanaka. Rất vui được làm quen."},
+      {sp:"A",side:"left",jp:"こちらこそ。田中さんはお仕事は何ですか。",kana:"こちらこそ。たなかさんはおしごとはなんですか。",vn:"Tôi cũng vậy. Anh Tanaka làm nghề gì ạ?"},
+      {sp:"B",side:"right",jp:"会社員です。リンさんは？",kana:"かいしゃいんです。りんさんは？",vn:"Tôi là nhân viên công ty. Còn bạn thì sao?"},
+      {sp:"A",side:"left",jp:"学生です。日本語を勉強しています。",kana:"がくせいです。にほんごをべんきょうしています。",vn:"Tôi là sinh viên. Tôi đang học tiếng Nhật."},
+    ],
+    vocab:[{w:"はじめまして",m:"Xin chào (lần đầu)"},{w:"よろしくおねがいします",m:"Rất mong làm quen"},{w:"こちらこそ",m:"Tôi cũng vậy"}]
+  },
+  {
+    title:"会話2: 買い物", sub:"Mua sắm",
+    dlg:[
+      {sp:"店員",side:"left",jp:"いらっしゃいませ！",kana:"いらっしゃいませ！",vn:"Xin chào quý khách!"},
+      {sp:"客",side:"right",jp:"このシャツはいくらですか。",kana:"このシャツはいくらですか。",vn:"Cái áo này bao nhiêu ạ?"},
+      {sp:"店員",side:"left",jp:"二千円です。今日はセール中で、二割引きです。",kana:"にせんえんです。きょうはセールちゅうで、にわりびきです。",vn:"2000 yên. Hôm nay đang sale, giảm 20%."},
+      {sp:"客",side:"right",jp:"じゃあ、これをください。",kana:"じゃあ、これをください。",vn:"Vậy thì cho tôi cái này."},
+      {sp:"店員",side:"left",jp:"千六百円です。ありがとうございます。",kana:"せんろっぴゃくえんです。ありがとうございます。",vn:"1600 yên ạ. Cảm ơn quý khách."},
+    ],
+    vocab:[{w:"いらっしゃいませ",m:"Chào khách vào cửa hàng"},{w:"セール中",m:"Đang giảm giá"},{w:"〜割引き",m:"Giảm ...0%"}]
+  },
+  {
+    title:"会話3: 道を聞く", sub:"Hỏi đường",
+    dlg:[
+      {sp:"A",side:"left",jp:"すみません、駅はどこですか。",kana:"すみません、えきはどこですか。",vn:"Xin lỗi, nhà ga ở đâu ạ?"},
+      {sp:"B",side:"right",jp:"まっすぐ行って、信号を左に曲がってください。",kana:"まっすぐいって、しんごうをひだりにまがってください。",vn:"Đi thẳng, rẽ trái ở đèn giao thông."},
+      {sp:"A",side:"left",jp:"どのくらいかかりますか。",kana:"どのくらいかかりますか。",vn:"Mất khoảng bao lâu ạ?"},
+      {sp:"B",side:"right",jp:"歩いて五分くらいです。",kana:"あるいてごふんくらいです。",vn:"Đi bộ khoảng 5 phút."},
+      {sp:"A",side:"left",jp:"ありがとうございます。",kana:"ありがとうございます。",vn:"Cảm ơn ạ."},
+    ],
+    vocab:[{w:"まっすぐ",m:"Đi thẳng"},{w:"〜を左/右に曲がる",m:"Rẽ trái/phải ở..."},{w:"どのくらい",m:"Khoảng bao lâu/bao xa"}]
+  },
+  {
+    title:"会話4: 天気の話", sub:"Nói về thời tiết",
+    dlg:[
+      {sp:"A",side:"left",jp:"今日はいい天気ですね。",kana:"きょうはいいてんきですね。",vn:"Hôm nay thời tiết đẹp nhỉ."},
+      {sp:"B",side:"right",jp:"そうですね。でも、明日は雨が降るそうです。",kana:"そうですね。でも、あしたはあめがふるそうです。",vn:"Đúng nhỉ. Nhưng nghe nói ngày mai mưa."},
+      {sp:"A",side:"left",jp:"え、本当ですか。どこかへ行きたかったですが...。",kana:"え、ほんとうですか。どこかへいきたかったですが...。",vn:"Ồ, thật sao. Tôi muốn đi đâu đó mà..."},
+      {sp:"B",side:"right",jp:"今日行きませんか。",kana:"きょういきませんか。",vn:"Hôm nay đi không?"},
+      {sp:"A",side:"left",jp:"いい考えですね！どこへ行きますか。",kana:"いいかんがえですね！どこへいきますか。",vn:"Ý hay! Đi đâu nhỉ?"},
+    ],
+    vocab:[{w:"天気",m:"Thời tiết"},{w:"雨が降る",m:"Trời mưa"},{w:"〜そうです",m:"Nghe nói..."},{w:"〜ませんか",m:"...không?"}]
+  },
+];
+
+const HIRAGANA = [
+  ["あa","いi","うu","えe","おo"],
+  ["かka","きki","くku","けke","こko"],
+  ["さsa","しshi","すsu","せse","そso"],
+  ["たta","ちchi","つtsu","てte","とto"],
+  ["なna","にni","ぬnu","ねne","のno"],
+  ["はha","ひhi","ふfu","へhe","ほho"],
+  ["まma","みmi","むmu","めme","もmo"],
+  ["やya","","ゆyu","","よyo"],
+  ["らra","りri","るru","れre","ろro"],
+  ["わwa","","","","をwo"],
+  ["んn","","","",""],
+];
+const KATAKANA = [
+  ["アa","イi","ウu","エe","オo"],
+  ["カka","キki","クku","ケke","コko"],
+  ["サsa","シshi","スsu","セse","ソso"],
+  ["タta","チchi","ツtsu","テte","トto"],
+  ["ナna","ニni","ヌnu","ネne","ノno"],
+  ["ハha","ヒhi","フfu","ヘhe","ホho"],
+  ["マma","ミmi","ムmu","メme","モmo"],
+  ["ヤya","","ユyu","","ヨyo"],
+  ["ラra","リri","ルru","レre","ロro"],
+  ["ワwa","","","","ヲwo"],
+  ["ンn","","","",""],
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let learnedSet = new Set(JSON.parse(localStorage.getItem('n5_learned')||'[]'));
+let bestScore = parseInt(localStorage.getItem('n5_best')||'0');
+let currentLesson = 0;
+let currentGrammarLesson = 0;
+let currentReading = 0;
+let fcIdx = 0;
+let fcFlipped = false;
+let vqState = {};
+let gqState = {};
+let scriptShown = {};
+
+// ============================================================
+// SPEECH
+// ============================================================
+function speak(text, rate=0.85) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.rate = rate;
+  speechSynthesis.speak(u);
+}
+
+// ============================================================
+// PITCH ACCENT DISPLAY
+// ============================================================
+function pitchHTML(mora, pattern) {
+  if (!pattern || !pattern.length) return '';
+  const chars = [...mora]; // handle multi-byte correctly
+  let html = '<div class="pitch-box">';
+  pattern.forEach((p, i) => {
+    const ch = chars[i] || '';
+    html += `<span class="${p===1?'ph':'pl'}">${ch}</span>`;
+  });
+  html += '</div>';
+  return `<div class="pitch">${html}<span class="pitch-label">トーン</span></div>`;
+}
+
+// ============================================================
+// VOCAB CARD HTML
+// ============================================================
+function vocabCardHTML(v, idx) {
+  const id = (v.k + v.f).replace(/[^\w]/g,'');
+  const done = learnedSet.has(id);
+  return `<div class="vcard" id="vc-${id}" style="${done?'opacity:.6;border-color:#2dc653':''}">
+    <span class="cat-tag">${v.cat}</span>
+    <div class="jtop">
+      <span class="kanji">${v.k}</span>
+      <button class="audio-btn" onclick="speak('${v.f.replace(/'/g,"\\'")}');markLearned('${id}')">🔊</button>
+    </div>
+    <div class="kana">${v.f}</div>
+    ${pitchHTML(v.f, v.p)}
+    <span class="meaning">${v.m}</span>
+  </div>`;
+}
+
+function markLearned(id) {
+  learnedSet.add(id);
+  localStorage.setItem('n5_learned', JSON.stringify([...learnedSet]));
+  const el = document.getElementById('vc-'+id);
+  if (el) { el.style.opacity='.6'; el.style.borderColor='#2dc653'; }
+  document.getElementById('st-learned').textContent = learnedSet.size;
+}
+
+// ============================================================
+// LESSONS PAGE
+// ============================================================
+function buildLessons() {
+  const tabsEl = document.getElementById('lesson-tabs');
+  const bodiesEl = document.getElementById('lesson-bodies');
+  tabsEl.innerHTML = LESSONS.map((l,i)=>`
+    <button class="ltab${i===0?' active':''}" onclick="showLesson(${i},this)">${l.title}</button>
+  `).join('');
+
+  bodiesEl.innerHTML = LESSONS.map((l,i)=>`
+    <div class="lesson-body${i===0?' active':''}" id="lb-${i}">
+      <div class="card">
+        <h2>📚 ${l.title}: ${l.subtitle} <small style="font-size:.82rem;font-weight:400;color:var(--gray)">${l.sub2}</small></h2>
+        <div class="vocab-grid">${l.vocab.map((v,vi)=>vocabCardHTML(v,vi)).join('')}</div>
+      </div>
+      <div class="card blue">
+        <h2>📝 Ngữ pháp — ${l.title}</h2>
+        ${l.grammar.map((g,gi)=>grammarItemHTML(g,`l${i}g${gi}`)).join('')}
+      </div>
+      <div class="card green">
+        <h2>📖 Đọc hiểu — ${l.reading.title}</h2>
+        ${readingHTML(l.reading, `l${i}`)}
+      </div>
+    </div>
+  `).join('');
+}
+
+function showLesson(idx, btn) {
+  document.querySelectorAll('.lesson-body').forEach(el=>el.classList.remove('active'));
+  document.getElementById('lb-'+idx).classList.add('active');
+  document.querySelectorAll('#lesson-tabs .ltab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ============================================================
+// GRAMMAR
+// ============================================================
+function grammarItemHTML(g, uid) {
+  return `<div class="gitem">
+    <div class="ghead" onclick="toggleG('${uid}')">
+      <div class="gtitle"><span class="gpat">${g.pat}</span>${g.title}</div>
+      <span class="gtoggle" id="gt-${uid}">▼</span>
+    </div>
+    <div class="gbody" id="gb-${uid}">
+      <div class="gmean">💡 ${g.mean}</div>
+      <ul class="gex">
+        ${g.ex.map(e=>`<li>
+          <span class="gjp" style="cursor:pointer" onclick="speak('${e.jp.replace(/'/g,"\\'")}')">🔊 ${e.jp}</span>
+          <span class="gvn">${e.vn}</span>
+        </li>`).join('')}
+      </ul>
+    </div>
+  </div>`;
+}
+
+function toggleG(uid) {
+  document.getElementById('gb-'+uid).classList.toggle('open');
+  document.getElementById('gt-'+uid).classList.toggle('open');
+}
+
+function buildGrammarPage() {
+  const tabs = document.getElementById('grammar-lesson-tabs');
+  tabs.innerHTML = LESSONS.map((l,i)=>`
+    <button class="ltab${i===0?' active':''}" onclick="showGrammarLesson(${i},this)">${l.title}</button>
+  `).join('');
+  showGrammarLesson(0, tabs.children[0]);
+
+  // build grammar quiz from all lessons
+  startGrammarQuiz();
+}
+
+function showGrammarLesson(idx, btn) {
+  currentGrammarLesson = idx;
+  const el = document.getElementById('grammar-content');
+  el.innerHTML = LESSONS[idx].grammar.map((g,i)=>grammarItemHTML(g,`gp${idx}_${i}`)).join('');
+  document.querySelectorAll('#grammar-lesson-tabs .ltab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ============================================================
+// READING
+// ============================================================
+function readingHTML(r, uid) {
+  return `<div class="passage">
+    ${r.lines.map(l=>`
+      <div class="pjp" style="cursor:pointer" onclick="speak('${l.jp.replace(/'/g,"\\'")}')">🔊 ${l.jp}</div>
+      <div class="pvn">${l.vn}</div>
+    `).join('')}
+  </div>
+  <h4 style="font-weight:700;margin-bottom:10px;font-size:.95rem">📝 Câu hỏi</h4>
+  ${r.qs.map((q,qi)=>`
+    <div class="rq" id="rq-${uid}-${qi}">
+      <div class="rqt">${qi+1}. ${q.q} <span style="color:var(--gray);font-size:.85rem;font-weight:400">(${q.qvn})</span></div>
+      <div class="ropts">
+        ${q.opts.map((o,oi)=>`<div class="ropt" onclick="answerReading('${uid}',${qi},${oi},${q.ans})">${o}</div>`).join('')}
+      </div>
+    </div>
+  `).join('')}`;
+}
+
+function buildReadingPage() {
+  const tabs = document.getElementById('reading-tabs');
+  tabs.innerHTML = LESSONS.map((l,i)=>`
+    <button class="ltab${i===0?' active':''}" onclick="showReading(${i},this)">${l.title}</button>
+  `).join('');
+  showReading(0, tabs.children[0]);
+}
+
+function showReading(idx, btn) {
+  currentReading = idx;
+  document.getElementById('reading-content').innerHTML = `
+    <h3 style="font-size:1rem;font-weight:700;color:var(--dred);margin-bottom:14px">📖 ${LESSONS[idx].reading.title}</h3>
+    ${readingHTML(LESSONS[idx].reading, 'rd'+idx)}
+  `;
+  document.querySelectorAll('#reading-tabs .ltab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function answerReading(uid, qi, oi, ans) {
+  const q = document.getElementById(`rq-${uid}-${qi}`);
+  q.querySelectorAll('.ropt').forEach(o=>o.onclick=null);
+  q.querySelectorAll('.ropt')[oi].classList.add(oi===ans?'ok':'no');
+  if (oi!==ans) q.querySelectorAll('.ropt')[ans].classList.add('ok');
+}
+
+// ============================================================
+// LISTENING
+// ============================================================
+const LISTENING = [
+  {
+    title:"会話1: 道を聞く", sub:"Hỏi đường",
+    script:[
+      {jp:"すみません、駅はどこですか。",vn:"Xin lỗi, nhà ga ở đâu ạ?"},
+      {jp:"あの角を左に曲がってください。",vn:"Rẽ trái ở góc kia."},
+      {jp:"そして、まっすぐ行くと右側に見えます。",vn:"Rồi đi thẳng thì thấy ở bên phải."},
+      {jp:"歩いて五分くらいです。",vn:"Đi bộ khoảng 5 phút."},
+    ],
+    qs:[
+      {q:"駅はどこにありますか。",qvn:"Nhà ga ở đâu?",opts:["左に曲がって右側","右に曲がって左側","まっすぐ左側","まっすぐ右側"],ans:0},
+      {q:"歩いてどのくらいかかりますか。",qvn:"Đi bộ mất bao lâu?",opts:["三分","五分","十分","十五分"],ans:1},
+    ]
+  },
+  {
+    title:"会話2: レストランで", sub:"Tại nhà hàng",
+    script:[
+      {jp:"いらっしゃいませ！何名様ですか。",vn:"Xin chào! Quý vị mấy người ạ?"},
+      {jp:"二人です。ラーメンと餃子をください。",vn:"Hai người. Cho ramen và gyoza."},
+      {jp:"お飲み物はいかがですか。",vn:"Quý vị dùng gì uống ạ?"},
+      {jp:"お水をください。",vn:"Cho tôi nước lọc."},
+      {jp:"かしこまりました。少々お待ちください。",vn:"Vâng. Xin đợi một chút."},
+    ],
+    qs:[
+      {q:"何を注文しましたか。",qvn:"Gọi món gì?",opts:["ラーメンと寿司","ラーメンと餃子","うどんと餃子","ラーメンとサラダ"],ans:1},
+      {q:"飲み物は何を頼みましたか。",qvn:"Gọi đồ uống gì?",opts:["お茶","ジュース","お水","コーヒー"],ans:2},
+    ]
+  }
+];
+
+function buildListening() {
+  document.getElementById('listening-content').innerHTML = LISTENING.map((l,li)=>`
+    <div class="lpass">
+      <div style="font-size:1rem;font-weight:700;margin-bottom:6px">🎙️ ${l.title}</div>
+      <div style="font-size:.83rem;opacity:.75">${l.sub}</div>
+      <div class="lscript" id="lsc-${li}">
+        ${l.script.map((s,si)=>`
+          <span class="lsjp" style="cursor:pointer" onclick="speak('${s.jp.replace(/'/g,"\\'")}')">🔊 ${s.jp}</span>
+          <span class="lsvn">${s.vn}</span>
+        `).join('')}
+      </div>
+      <button class="show-btn" id="lbtn-${li}" onclick="toggleScript(${li})">👁️ Hiện nội dung</button>
+    </div>
+    <h4 style="font-weight:700;margin-bottom:10px;font-size:.92rem">📝 Câu hỏi</h4>
+    ${l.qs.map((q,qi)=>`
+      <div class="rq" id="lq-${li}-${qi}">
+        <div class="rqt">${qi+1}. ${q.q} <span style="color:var(--gray);font-size:.83rem;font-weight:400">(${q.qvn})</span></div>
+        <div class="ropts">${q.opts.map((o,oi)=>`<div class="ropt" onclick="answerListening(${li},${qi},${oi},${q.ans})">${o}</div>`).join('')}</div>
+      </div>
+    `).join('')}
+  `).join('');
+}
+
+function toggleScript(li) {
+  scriptShown[li] = !scriptShown[li];
+  document.getElementById('lsc-'+li).classList.toggle('show', scriptShown[li]);
+  document.getElementById('lbtn-'+li).textContent = scriptShown[li] ? '🙈 Ẩn nội dung' : '👁️ Hiện nội dung';
+}
+
+function answerListening(li, qi, oi, ans) {
+  const q = document.getElementById(`lq-${li}-${qi}`);
+  q.querySelectorAll('.ropt').forEach(o=>o.onclick=null);
+  q.querySelectorAll('.ropt')[oi].classList.add(oi===ans?'ok':'no');
+  if (oi!==ans) q.querySelectorAll('.ropt')[ans].classList.add('ok');
+}
+
+// ============================================================
+// KAIWA
+// ============================================================
+function buildKaiwa() {
+  const tabs = document.getElementById('kaiwa-tabs');
+  tabs.innerHTML = KAIWA_LIST.map((k,i)=>`
+    <button class="ltab${i===0?' active':''}" onclick="showKaiwa(${i},this)">${k.title.split(':')[0]}</button>
+  `).join('');
+  showKaiwa(0, tabs.children[0]);
+}
+
+function showKaiwa(idx, btn) {
+  const k = KAIWA_LIST[idx];
+  document.getElementById('kaiwa-content').innerHTML = `
+    <div class="kcard">
+      <div class="ktitle">💬 ${k.title} <small style="font-weight:400;color:var(--gray);font-size:.82rem">— ${k.sub}</small></div>
+      <ul class="dialogue">
+        ${k.dlg.map(d=>`
+          <li class="${d.side}">
+            <div class="ava ${d.side==='left'?'a':'b'}">${d.side==='left'?'👤':'🙋'}</div>
+            <div class="bubble">
+              <div class="bspk">${d.sp}</div>
+              <div class="bjp">${d.jp}</div>
+              <div class="bkana">${d.kana}</div>
+              <div class="bvn">${d.vn}</div>
+              <button class="kaudio-btn" onclick="speak('${d.jp.replace(/'/g,"\\'")}')">🔊 Nghe</button>
+            </div>
+          </li>
+        `).join('')}
+      </ul>
+      <div class="kvocab">
+        <h4>📌 Từ vựng & mẫu câu</h4>
+        <div class="kvlist">${k.vocab.map(v=>`<span class="kvchip"><strong>${v.w}</strong>: ${v.m}</span>`).join('')}</div>
+      </div>
+    </div>
+  `;
+  document.querySelectorAll('#kaiwa-tabs .ltab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ============================================================
+// ALL VOCAB PAGE
+// ============================================================
+function buildAllVocabPage() {
+  const cats = [...new Set(LESSONS.flatMap(l=>l.vocab.map(v=>v.cat)))];
+  const catSel = document.getElementById('vf-cat');
+  cats.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; catSel.appendChild(o); });
+
+  const lsnSel = document.getElementById('vf-lesson');
+  LESSONS.forEach((l,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=l.title; lsnSel.appendChild(o); });
+
+  filterAllVocab();
+}
+
+function filterAllVocab() {
+  const cat = document.getElementById('vf-cat').value;
+  const lesson = document.getElementById('vf-lesson').value;
+  const q = document.getElementById('vf-q').value.toLowerCase();
+  const filtered = LESSONS.flatMap((l,li)=>
+    l.vocab.filter(v=>
+      (!cat||v.cat===cat) &&
+      (lesson===''||li===parseInt(lesson)) &&
+      (!q||v.k.includes(q)||v.f.includes(q)||v.m.toLowerCase().includes(q))
+    )
+  );
+  document.getElementById('all-vocab-grid').innerHTML = filtered.map((v,i)=>vocabCardHTML(v,i)).join('');
+}
+
+// ============================================================
+// KANA TABLE
+// ============================================================
+function buildKanaTable(id, data) {
+  const rows=['あ/ア','か/カ','さ/サ','た/タ','な/ナ','は/ハ','ま/マ','や/ヤ','ら/ラ','わ/ワ','ん/ン'];
+  const vowels=['a','i','u','e','o'];
+  let html=`<table class="kana-tbl"><thead><tr><th>行</th>${vowels.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>`;
+  data.forEach((row,ri)=>{
+    html+=`<tr><th style="background:#fff5f5;color:var(--dred);font-size:.78rem">${rows[ri]}</th>`;
+    row.forEach(cell=>{
+      if(!cell){html+='<td style="background:#f8f9fa"></td>';return;}
+      const m=cell.match(/^([぀-ヿ]+)(.+)$/);
+      if(m) html+=`<td onclick="speak('${m[1]}',0.6)"><span class="k">${m[1]}</span><span class="r">${m[2]}</span></td>`;
+      else html+='<td></td>';
+    });
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById(id).innerHTML=html;
+}
+
+// ============================================================
+// VOCAB QUIZ (Flashcard + Quiz in lesson page)
+// ============================================================
+let fcPool = [];
+function buildFlashcardQuiz() {
+  fcPool = LESSONS.flatMap(l=>l.vocab);
+  fcIdx = 0; fcFlipped = false;
+}
+
+// ============================================================
+// GRAMMAR QUIZ
+// ============================================================
+function startGrammarQuiz() {
+  const pool = LESSONS.flatMap(l=>l.grammar.flatMap(g=>g.ex.map(e=>({jp:e.jp,vn:e.vn,pat:g.pat}))));
+  const shuffled = [...pool].sort(()=>Math.random()-.5).slice(0,10);
+  const qs = shuffled.map(item=>{
+    const wrong = pool.filter(p=>p!==item).sort(()=>Math.random()-.5).slice(0,3);
+    const opts = [item,...wrong].sort(()=>Math.random()-.5);
+    return {item, opts, ans:opts.indexOf(item)};
+  });
+  gqState = {qs, cur:0, score:0, answered:false};
+  renderGrammarQuiz();
+}
+
+function renderGrammarQuiz() {
+  const st = gqState;
+  const el = document.getElementById('grammar-quiz');
+  if (!el) return;
+  if (st.cur >= st.qs.length) {
+    const pct = Math.round(st.score/st.qs.length*100);
+    if (st.score>bestScore) { bestScore=st.score; localStorage.setItem('n5_best',bestScore); document.getElementById('st-score').textContent=bestScore; }
+    el.innerHTML = `<div class="qscore show">
+      <div class="sring">${st.score}/${st.qs.length}<small>${pct}%</small></div>
+      <p style="font-size:1rem;font-weight:700;margin-bottom:14px">${pct>=80?'🎉 Xuất sắc!':pct>=60?'👍 Khá tốt!':'💪 Ôn thêm nhé!'}</p>
+      <button class="btn btn-red" onclick="startGrammarQuiz()">Làm lại</button>
+    </div>`;
+    return;
+  }
+  const q = st.qs[st.cur];
+  const pct = st.cur/st.qs.length*100;
+  el.innerHTML = `
+    <div class="qprog">
+      <span>${st.cur+1}/${st.qs.length}</span>
+      <div class="pbar"><div class="pfill" style="width:${pct}%"></div></div>
+      <span>✅${st.score}</span>
+    </div>
+    <div class="qbox">
+      <div class="qw" style="font-size:1.2rem;line-height:1.5">${q.item.vn}</div>
+      <div class="qh">Chọn câu tiếng Nhật đúng</div>
+    </div>
+    <div class="qopts" style="grid-template-columns:1fr">
+      ${q.opts.map((o,i)=>`<button class="qopt" style="text-align:left" onclick="answerGrammarQ(${i})">${o.jp}</button>`).join('')}
+    </div>
+    <div class="qfb" id="gqfb"></div>
+    <div style="text-align:center"><button class="btn btn-blue" id="gqnext" style="display:none" onclick="nextGrammarQ()">Tiếp theo →</button></div>
+  `;
+}
+
+function answerGrammarQ(idx) {
+  if (gqState.answered) return;
+  gqState.answered = true;
+  const q = gqState.qs[gqState.cur];
+  const opts = document.querySelectorAll('#grammar-quiz .qopt');
+  opts.forEach(o=>o.disabled=true);
+  const fb = document.getElementById('gqfb');
+  if (idx===q.ans) {
+    gqState.score++;
+    opts[idx].classList.add('correct');
+    fb.className='qfb show ok'; fb.textContent='✅ Chính xác! ['+q.item.pat+']';
+  } else {
+    opts[idx].classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    fb.className='qfb show no'; fb.textContent='❌ Sai! Đáp án: '+q.item.jp;
+  }
+  document.getElementById('gqnext').style.display='inline-block';
+}
+
+function nextGrammarQ() {
+  gqState.cur++; gqState.answered=false; renderGrammarQuiz();
+}
+
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+const PAGE_NAMES = ['lessons','vocab-all','grammar','reading','listening','kaiwa','kana'];
+let pagesBuilt = {};
+
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('#main-nav button').forEach((b,i)=>{
+    b.classList.toggle('active', PAGE_NAMES[i]===name);
+  });
+  if (!pagesBuilt[name]) {
+    pagesBuilt[name] = true;
+    if (name==='vocab-all') buildAllVocabPage();
+    if (name==='grammar') buildGrammarPage();
+    if (name==='reading') buildReadingPage();
+    if (name==='listening') buildListening();
+    if (name==='kaiwa') buildKaiwa();
+    if (name==='kana') { buildKanaTable('hira-tbl',HIRAGANA); buildKanaTable('kata-tbl',KATAKANA); }
+  }
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.getElementById('st-learned').textContent = learnedSet.size;
+document.getElementById('st-score').textContent = bestScore;
+buildLessons();
+pagesBuilt['lessons'] = true;
+</script>
+</body>
+</html>
